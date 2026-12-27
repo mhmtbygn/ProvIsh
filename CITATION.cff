@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Please cite this software if you use it."
+title: "ProvIsh"
+type: software
+authors:
+  - family-names: Tuncer
+    given-names: Turker
+  - family-names: Dogan
+    given-names: Sengul
+  - family-names: Baygin
+    given-names: Mehmet
+license: MIT
+repository-code: "https://github.com/mhmtbygn/ProvIsh"

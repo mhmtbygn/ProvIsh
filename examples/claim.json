@@ -1,0 +1,16 @@
+{
+  "legs": {
+    "A1": {"z": 2.7, "experiment": 0},
+    "A2": {"z": 2.3, "experiment": 0},
+    "B1": {"z": 2.0, "experiment": 1},
+    "B2": {"z": 3.3, "experiment": 1},
+    "B3": {"z": 3.1, "experiment": 1}
+  },
+  "inputs": [
+    {"name": "luminosity", "type": "Lum", "legs": ["A2"]},
+    {"name": "generator tune", "type": "Gen", "legs": ["B1", "B3"]},
+    {"name": "parton distributions", "type": "PDF", "legs": ["A1", "B2"]},
+    {"name": "shared events A", "type": "Evt", "legs": ["A1"]},
+    {"name": "shared events B", "type": "Evt", "legs": ["B1"]}
+  ]
+}
