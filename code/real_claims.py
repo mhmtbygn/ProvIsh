@@ -6,7 +6,9 @@ around the median values of the study, scaled by 0.5, 1 and 1.5.  Four quantitie
 significances of the legs, R null correlation):
 
 expected       sqrt(e' R^-1 e)                          the combined significance of the theory
-observed       e' R^-1 x / sqrt(e' R^-1 e)              standard normal under the null hypothesis, because the weights are fixed by e
+observed       e' R^-1 x / sqrt(e' R^-1 e)              standard normal under the null hypothesis if x is Gaussian with fixed e and R; for
+                                                        channel maxima of a mass scan this is approximate, because the selection of the
+                                                        maximum is not accounted for
 score          sqrt(x' R^-1 x)                          model-based evidence score; its square is chi-square with K degrees of freedom
                                                         under the null hypothesis, so that it is NOT a significance
 published      expected and observed combined significance of the article, which can include more channels
@@ -39,9 +41,9 @@ CLAIMS = {
         legs={"yy": (4.1, 2.8, 125.5), "ZZ": (3.2, 3.8, 125.5), "WW": (1.6, 2.4, 125.0), "tautau+bb": (0.5, 2.4, 125.5)},
         inputs={"luminosity, CMS": ("luminosity", ("yy", "ZZ", "WW", "tautau+bb")), "QCD scale and PDF": ("theory", ("yy", "ZZ", "WW", "tautau+bb"))}),
     "ATLAS 2018, ttH production": dict(
-        source="ATLAS Collaboration, Phys. Lett. B 784 (2018) 173; arXiv:1806.00425, Table 3 and Section 4 (13 TeV)", published=(5.8, 4.9, 125.0),
+        source="ATLAS Collaboration, Phys. Lett. B 784 (2018) 173; arXiv:1806.00425, Table 3 and Section 4 (13 TeV)", published=(5.8, 4.9, 125.09),
         scope="same channels as the graph",
-        legs={"yy": (4.1, 3.7, 125.0), "multilepton": (4.1, 2.8, 125.0), "bb": (1.4, 1.6, 125.0), "4l": (0.0, 1.2, 125.0)},
+        legs={"yy": (4.1, 3.7, 125.09), "multilepton": (4.1, 2.8, 125.09), "bb": (1.4, 1.6, 125.09), "4l": (0.0, 1.2, 125.09)},
         inputs={"luminosity, ATLAS": ("luminosity", ("yy", "multilepton", "bb", "4l")), "signal theory": ("theory", ("yy", "multilepton", "bb", "4l")),
                 "jet energy scale": ("calibration", ("yy", "multilepton", "bb", "4l")), "electron and photon energy scale": ("calibration", ("yy", "multilepton", "4l"))}),
     "ATLAS 2018, H to bb": dict(

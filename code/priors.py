@@ -6,8 +6,12 @@ estimated   medians of the six loadings, their spread and the hidden-edge rate f
 flat        the same start without any fitting: one median for all types and no preference between common and separate inputs
 wrong       three joint random errors per data set: every median times a log-normal factor (spread 0.4), hidden-edge rate
             uniform in 0.10-0.40, spread of the loadings uniform in 0.2-0.8, shares of common inputs uniform in 0-1
-exact       the exact posterior of the edge density in place of the beta approximation
+grid        the posterior of the edge density under the uniform prior of the generator, evaluated numerically on a grid of 105
+            points, in place of the beta approximation
 In every setting logistic regression is trained on the routes of that setting.
+
+The estimated priors minimize a classification loss.  They are predictive parameters and not uniquely identified estimates of
+the parameters of the generator.
 
 usage: python priors.py FIRST LAST     (one or more processes)     and then: python priors.py join
 """
@@ -83,7 +87,7 @@ def one_set(k):
     train, test = [claims[i] for i in tr], [claims[i] for i in te]
     rng = np.random.default_rng(FIRST_SEED + 7000 + k)
     fitted, before, after = estimate(train, y[tr])
-    settings = {"stated": Prior(), "estimated": fitted, "flat": Prior(np.full(6, 0.25), 0.4, 0.25, np.full(6, 0.5)), "exact": Prior(beta=(0.0, 0.0))}
+    settings = {"stated": Prior(), "estimated": fitted, "flat": Prior(np.full(6, 0.25), 0.4, 0.25, np.full(6, 0.5)), "grid": Prior(beta=(0.0, 0.0))}
     for j in range(3):
         settings[f"wrong {j}"] = Prior(Prior().medians * np.exp(0.4 * rng.standard_normal(6)), rng.uniform(0.2, 0.8), rng.uniform(0.10, 0.40), rng.random(6))
     keep, note = {"y": y[te]}, {"loss": [before, after]}
@@ -105,11 +109,11 @@ def join():
     D = [dict(np.load(os.path.join(RESULTS, "repeats", f"set_{k}.npz"))) for k in range(SETS)]
     for p, d in zip(P, D):
         assert (p["y"] == d["y"]).all() and (p["stated"] == d["LR, counterfactual routes"]).mean() > 0.999
-        d.update({f"prior {n}": p[n] for n in ("stated", "estimated", "flat", "exact", "wrong 0", "wrong 1", "wrong 2")})
+        d.update({f"prior {n}": p[n] for n in ("stated", "estimated", "flat", "grid", "wrong 0", "wrong 1", "wrong 2")})
     note = [json.loads(str(p["note"])) for p in P]
     networks = ("GCN", "GraphSAGE", "GIN", "GAT", "R-GCN", "HGT", "sum-max")
     out = dict(accuracy={}, named={}, against={}, estimated={})
-    for n in ("stated", "estimated", "flat", "exact"):
+    for n in ("stated", "estimated", "flat", "grid"):
         a = np.array([(d[f"prior {n}"] == d["y"]).mean() for d in D])
         out["accuracy"][n] = dict(mean=float(a.mean()), sd=float(a.std(ddof=1)), values=a.tolist())
         rows = {s: compare(D, "", f"prior {n}", s) for s in networks}

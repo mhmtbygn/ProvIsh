@@ -23,7 +23,7 @@ class Prior(NamedTuple):
     spread: float = SPREAD
     hidden: float = HIDDEN
     p_common: np.ndarray = P_COMMON
-    beta: tuple = (1.3, 3.2)              # beta prior of the edge density; (0, 0) stands for the exact uniform prior
+    beta: tuple = (1.3, 3.2)              # beta prior of the edge density; (0, 0): uniform prior, evaluated on a grid
 
 
 @njit(cache=True)
@@ -87,7 +87,7 @@ def _density(reported, trials, hidden, a0, b0):
     """One draw of the edge density given the reported edges."""
     if a0 > 0:
         return np.random.beta(a0 + reported / (1 - hidden), b0 + max(trials - reported / (1 - hidden), 0.5))
-    grid = np.linspace(0.03, 0.55, 105)                          # exact posterior under the uniform prior of the generator
+    grid = np.linspace(0.03, 0.55, 105)                          # discretized posterior under the uniform prior of the generator
     seen = grid * (1 - hidden)
     logp = reported * np.log(seen) + (trials - reported) * np.log(1 - seen)
     w = np.cumsum(np.exp(logp - logp.max()))

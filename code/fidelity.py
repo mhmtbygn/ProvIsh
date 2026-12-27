@@ -77,7 +77,7 @@ def convergence():
                                    error_of_largest_probability=float(np.sqrt(np.mean((X[n:, 7] - reference[2]) ** 2))),
                                    loss_of_named=float(np.mean(reference[3][single].max(1) - np.take_along_axis(reference[3][single], choice[single][:, None], 1)[:, 0])), ms_per_claim=1000 * seconds / len(use))
         print(draws, out["draws"][draws], flush=True)
-    for name, beta in (("1.3, 3.2 (study)", (1.3, 3.2)), ("exact uniform", (0.0, 0.0)), ("1, 1", (1.0, 1.0)), ("0.5, 0.5", (0.5, 0.5)), ("2.6, 6.4", (2.6, 6.4)), ("3.2, 1.3", (3.2, 1.3))):
+    for name, beta in (("1.3, 3.2 (study)", (1.3, 3.2)), ("grid, uniform", (0.0, 0.0)), ("1, 1", (1.0, 1.0)), ("0.5, 0.5", (0.5, 0.5)), ("2.6, 6.4", (2.6, 6.4)), ("3.2, 1.3", (3.2, 1.3))):
         X, fatal = table(pick, Prior(beta=beta), seeds=use)
         hit, tie = named([claims[i] for i in te], single, fatal[n:][single])
         out["density"][name] = dict(accuracy=float((xfe.linear_baseline(X[:n], y[tr]).predict(X[n:]) == t).mean()), named=float(hit[hit[:, 0] >= 0, 0].mean()), ties=tie / len(single))

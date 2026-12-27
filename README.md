@@ -23,9 +23,9 @@ Python 3.10 or later; `pip install -r requirements.txt` installs the tested vers
 | `generators.py` | the five other generators | |
 | `tuning.py` | larger networks, longer training and training sets of 500 to 6,000 claims per class | `tuning.json` |
 | `completions.py`, `test_completions.py` | the counterfactual routes with free priors, about twenty times faster than `routes.py`, and the check that both give the same routes | |
-| `priors.py` | ProvIsh-LR with stated, estimated, flat, exact and jointly wrong priors on the ten data sets | `parts/`, `priors.json` |
+| `priors.py` | ProvIsh-LR with stated, estimated, flat and jointly wrong priors and with a grid-based posterior of the edge density on the ten data sets | `parts/`, `priors.json` |
 | `informed.py` | the two strongest networks with the priors or the counterfactual routes as input | `parts/`, `informed.json` |
-| `calibration.py` | natural and weighted class distributions, Brier score, calibration error, correction for class frequencies | `parts/`, `calibration.json` |
+| `calibration.py` | natural and weighted class distributions, Brier score, calibration error, prior-shift correction with class frequencies from the evaluated labels (oracle), from an independent sample or without labels | `parts/`, `calibration.json` |
 | `fidelity.py` | number of completions, edge-density prior, deletion of routes, recall and precision of the named input | `fidelity.json` |
 | `extensions.py` | critical shifts, their values for the published claims, estimates of the hidden-edge rate | `extensions.json` |
 | `collect_literature.py`, `literature.py` | gene-regulation claims with an experimental label: join of the public files, and the analysis | `literature.json` |
@@ -33,7 +33,7 @@ Python 3.10 or later; `pip install -r requirements.txt` installs the tested vers
 | `assess.py` | report for one claim of the user | |
 | `real_claims.py` | evidence graphs of five published Higgs boson claims and of the two 2012 discoveries together | `real_claims.json` |
 
-`run_all.sh` runs them in this order. `repeats.py` is the longest step, with about two hours on two cores; finished data sets are kept, so that it can be interrupted.
+`run_all.sh` runs them in this order and writes the result files to `results/`. Result files are not stored in this repository. `repeats.py` is the longest step, with about two hours on two cores; finished data sets are kept, so that it can be interrupted.
 
 In the result files `ProvIsh` stands for ProvIsh-XFE (selection and voting on 40 routes) and `LR, counterfactual routes` for ProvIsh-LR (logistic regression on the eight counterfactual routes).
 
